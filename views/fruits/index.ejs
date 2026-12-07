@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Fruits</title>
+
+    <!-- add the css -->
+    <link rel="stylesheet" href="/style.css">
+
+</head>
+<body>
+    <!-- nav -->
+  <%- include('../partials/nav.ejs') %>
+
+  <h1>All Fruits </h1>
+
+  <div class="fruit-grid"> 
+  <% fruits.forEach((fruit)=>{ %> 
+    <article class="fruit-card">
+<img src= "<%= fruit.image %>" atl= "<%= fruit.name %>" > 
+    <h2> <%= fruit.name %> </h2>
+
+    </article>
+    
+  <% }) %> 
+
+  </div>
+
+
+
+</body>
+</html>
