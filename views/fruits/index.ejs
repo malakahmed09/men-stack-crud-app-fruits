@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -9,25 +10,30 @@
     <link rel="stylesheet" href="/style.css">
 
 </head>
+
 <body>
     <!-- nav -->
-  <%- include('../partials/nav.ejs') %>
+    <%- include('../partials/nav.ejs') %>
 
-  <h1>All Fruits </h1>
+        <h1>All Fruits </h1>
 
-  <div class="fruit-grid"> 
-  <% fruits.forEach((fruit)=>{ %> 
-    <article class="fruit-card">
-<img src= "<%= fruit.image %>" atl= "<%= fruit.name %>" > 
-    <h2> <%= fruit.name %> </h2>
-
-    </article>
-    
-  <% }) %> 
-
-  </div>
+        <% if (fruits.length===0) { %>
+            <p>No fruits yet. <a href="/fruits/new">Add your first fruit!</a></p>
+            <% } %>
 
 
+                <div class="fruit-grid">
+                    <% fruits.forEach((fruit)=>{ %>
+                        <article class="fruit-card">
+                            <img src="<%= fruit.image %>" atl="<%= fruit.name %>">
+                            <h2>
+                                <%= fruit.name %>
+                            </h2>
+
+                        </article>
+                        <% }) %>
+                </div>
 
 </body>
+
 </html>

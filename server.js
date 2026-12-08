@@ -1,7 +1,23 @@
+const dotenv = require('dotenv')
+dotenv.config()
+
+const mongoose = require('mongoose')
+
 // server.js
 const express = require('express')
 const morgan = require('morgan')
 const app = express()
+
+const Fruit = require('./models/fruit.js')
+
+
+mongoose.connect(process.env.MONGODB_URI).catch((error) => {
+  console.log('MongoDB connection error:', error.message)
+})
+
+mongoose.connection.on('connected', () => {
+  console.log(`Connected to MongoDB ${mongoose.connection.name} 🥭`)
+})
 
 app.use(morgan('dev'))
 app.use(express.urlencoded({ extended: false }))
@@ -23,22 +39,26 @@ app.get('/fruits/new', (req, res) => {
 })
 
 
-app.post('/fruits', (req, res) => {
-
+app.post('/fruits', async (req, res) => {
   if (req.body.isReadyToEat === 'on') {
-    req.body.isReadyToEat = true;
+    req.body.isReadyToEat = true
   } else {
-    req.body.isReadyToEat = false;
+    req.body.isReadyToEat = false
   }
 
-  fruits.push(req.body)
-  console.log(fruits)
-  res.redirect('/fruits');
-});
+  // fruits.push(req.body)
+  const createdFruit = await Fruit.create(req.body)
+  console.log(createdFruit)
+  res.redirect('/fruits')
+})
 
-app.get('/fruits', (req, res) => {
+app.get('/fruits', async (req, res) => {
+  const allFruits = await Fruit.find({})
+  console.log(allFruits)
+
+
   res.render('fruits/index.ejs' , {
-    fruits : fruits
+    fruits : allFruits
   })
 })
 
