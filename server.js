@@ -3,6 +3,9 @@ dotenv.config()
 
 const mongoose = require('mongoose')
 
+const methodOverride = require('method-override')
+
+
 // server.js
 const express = require('express')
 const morgan = require('morgan')
@@ -23,6 +26,9 @@ app.use(morgan('dev'))
 app.use(express.urlencoded({ extended: false }))
 // send the file to the browser 
 app.use(express.static('public'))
+
+app.use(methodOverride('_method'))
+
 
 //array 
 const fruits = [];
@@ -67,6 +73,11 @@ app.get('/fruits/:fruitId', async (req, res) => {
   console.log(foundFruit)
 
   res.render('fruits/show.ejs', { fruit: foundFruit })
+})
+
+app.delete('/fruits/:fruitId', async (req, res) => {
+  await Fruit.findByIdAndDelete(req.params.fruitId)
+  res.redirect('/fruits')
 })
 
 app.listen(3000, () => {
