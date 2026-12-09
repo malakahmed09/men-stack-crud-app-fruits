@@ -27,12 +27,15 @@
                         <article class="fruit-card">
                             <img src="<%= fruit.image %>" atl="<%= fruit.name %>">
                             <h2>
-                                <%= fruit.name %>
+                                  <a href="/fruits/<%= fruit._id %>"><%= fruit.name %></a>
+
                             </h2>
 
                         </article>
                         <% }) %>
                 </div>
+
+                
 
 </body>
 
