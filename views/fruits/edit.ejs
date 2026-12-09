@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Fruits</title>
+    <!-- add the css -->
+    <link rel="stylesheet" href="/style.css">
+
+</head>
+
+<body>
+<!-- we need to add ..  -->
+  <%- include('../partials/nav.ejs') %>
+
+        <h1>Edit a Fruit</h1>
+
+        <form action="/fruits/<%= fruit._id %>?_method=PUT" method="POST">
+
+            <label for="name">Fruit name:</label>
+            <input type="text" name="name" id="name" placeholder="fruit name" required>
+
+            <label for="image">Image URL</label>
+            <input type="url" name="image" id="image" placeholder="add the image url" required>
+
+            <div>
+                <input type="checkbox" name="isReadyToEat" id="isReady"   <% if (fruit.isReadyToEat) { %>checked<% } %>>
+                <label for="isReady">Ready to eat?</label>
+            </div>
+
+            <button type="submit">Edit Fruit</button>
+
+        </form>
+
+</body>
+
+</html>
